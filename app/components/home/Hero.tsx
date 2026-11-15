@@ -7,6 +7,7 @@
 // 2026-11-11、キャッチコピーを作り直した。兄：一番に見せたいのは「群馬県」であること。
 // 「作業の前に金額をお伝えします」はアピールとして弱い。文言は、兄との話で出た2案から、りんが選んだ。
 // 対応エリアの文字を金額より大きくした（兄：今は目が行かない）。写真に「イメージです」を添えた。
+// 2026-11-15、写真の位置を右上にそろえた（りん：横幅を変えると上が切れて、おでこが上に逃げていくため。切れるのは下側にした）。
 // 2026-11-15、メインの対応エリアは「群馬県」だけにした（りん）。同日、店舗情報・フッター・エリアの欄からも東毛・中毛・西毛を外した。市町村の回答が来たら考え直す。
 
 import Image from "next/image";
@@ -28,7 +29,7 @@ export default function Hero() {
         fill
         priority
         sizes="100vw"
-        className="object-cover object-right"
+        className="object-cover object-right-top"
       />
       <ImageNote />
       <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/30 md:via-white/80 md:to-transparent" />
