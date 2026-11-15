@@ -4,7 +4,6 @@
 // 電話バーとの間を同じにするため（兄：一番下までスクロールしたときの重なりに違和感）。
 
 import { SHOP_NAME, SHOP_PHONE } from "../../lib/shopInfo";
-import { AREA_REGIONS } from "../../lib/content";
 import { PhoneLink } from "../PhoneLink";
 import { PhoneIcon } from "../Icons";
 
@@ -40,11 +39,7 @@ export default function SiteFooter() {
         </div>
         <div className="flex flex-col gap-2">
           <p className="t-body font-bold text-white">対応エリア</p>
-          <ul className="t-note flex flex-col gap-1.5 text-white/85">
-            {AREA_REGIONS.map((r) => (
-              <li key={r.name}>{r.name}（{r.cities}）</li>
-            ))}
-          </ul>
+          <p className="t-note text-white/85">群馬県</p>
         </div>
         <div className="flex flex-col gap-2">
           <p className="t-body font-bold text-white">お電話</p>

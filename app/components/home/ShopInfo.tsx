@@ -3,7 +3,6 @@
 // 以前あった店の外観のイラストは外した（外観のある店舗ではないため。2026-11-08、兄）。
 
 import { OWNER_NAME, SHOP_NAME, SHOP_PHONE, SHOP_ADDRESS, QUALIFICATIONS } from "../../lib/shopInfo";
-import { SERVICE_AREA_NOTE } from "../../lib/content";
 import { PhoneLink } from "../PhoneLink";
 import SectionTitle from "./SectionTitle";
 
@@ -13,7 +12,7 @@ export default function ShopInfo() {
     { label: "代表者", value: OWNER_NAME },
     { label: "住所", value: SHOP_ADDRESS },
     { label: "営業時間", value: "7:00〜22:00（不定休・年末年始も営業）" },
-    { label: "対応エリア", value: `群馬県 ${SERVICE_AREA_NOTE}` },
+    { label: "対応エリア", value: "群馬県" },
     ...(QUALIFICATIONS ? [{ label: "資格", value: QUALIFICATIONS }] : []),
   ];
 
