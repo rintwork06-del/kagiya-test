@@ -59,7 +59,7 @@ body {
 
 /* ④注記：小さな札、キャプション、補足 */
 @utility t-note {
-  font-size: 0.75rem;
+  font-size: 0.875rem; /* 2026-11-15、12px→14px（りん） */
   line-height: 1.6;
 }
 
