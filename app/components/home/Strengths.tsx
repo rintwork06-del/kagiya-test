@@ -1,4 +1,4 @@
-// 当店の特長（2026-11-09）。6つの箱。中身は content.ts の STRENGTHS（記入欄で回答済みの事実だけ）。
+// 当店の特長（2026-11-09）。箱は2026-11-15から3つ。中身は content.ts の STRENGTHS（記入欄で回答済みの事実だけ）。
 
 import { STRENGTHS } from "../../lib/content";
 import { SHOP_NAME } from "../../lib/shopInfo";
