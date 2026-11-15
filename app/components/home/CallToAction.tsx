@@ -13,11 +13,10 @@ export default function CallToAction() {
       <div className="absolute inset-0 bg-navy/90" />
       <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center gap-5 px-5 py-16 text-center">
         <p className="t-heading font-bold text-white">
-          家や車の鍵で困ったら、
+          家や車の鍵で困ったら
           <br />
           {SHOP_NAME}にご相談ください
         </p>
-        <p className="t-body text-white/85">対応できるかどうかと、作業の前の金額を、お電話でお伝えします。</p>
         <PhoneLink className="flex items-center gap-2 bg-brand-red px-8 py-4 font-bold text-white transition hover:brightness-110">
           <PhoneIcon className="h-7 w-7" />
           <span className="t-heading">{SHOP_PHONE}</span>

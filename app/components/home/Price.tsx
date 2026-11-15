@@ -14,7 +14,7 @@ export default function Price() {
           <div className="flex flex-col gap-1 md:w-1/3">
             <p className="t-note font-bold text-brand-red">3つのお約束</p>
             <p className="t-heading font-bold text-navy">
-              作業の前に、<span className="text-brand-red">総額</span>をお伝えします
+              作業の前に<span className="text-brand-red">総額</span>をお伝えします
             </p>
           </div>
           <ul className="grid flex-1 gap-3 sm:grid-cols-3">
