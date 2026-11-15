@@ -15,7 +15,6 @@ import Price from "./Price"; //               3つのお約束と料金の目安
 import Direct from "./Direct"; //             当店について（他社との比較）
 import Numbers from "./Numbers"; //           数字の帯
 import Flow from "./Flow"; //                 ご依頼の流れ
-import Area from "./Area"; //                 対応エリア
 import ShopInfo from "./ShopInfo"; //         店舗情報
 import Faq from "./Faq"; //                   よくあるご質問
 import Contact from "./Contact"; //           お問い合わせフォーム
@@ -37,7 +36,6 @@ export default function HomePage() {
         <Direct />
         <Numbers />
         <Flow />
-        <Area />
         <ShopInfo />
         <Faq />
         <Contact />

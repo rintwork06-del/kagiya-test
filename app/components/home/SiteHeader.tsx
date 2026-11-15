@@ -14,7 +14,6 @@ const MENU = [
   { href: "#price", label: "料金" },
   { href: "#direct", label: "当店について" },
   { href: "#flow", label: "ご依頼の流れ" },
-  { href: "#area", label: "対応エリア" },
   { href: "#faq", label: "よくある質問" },
   { href: "#contact", label: "お問い合わせ" },
 ];

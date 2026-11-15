@@ -7,9 +7,10 @@
 // 2026-11-11、キャッチコピーを作り直した。兄：一番に見せたいのは「群馬県」であること。
 // 「作業の前に金額をお伝えします」はアピールとして弱い。文言は、兄との話で出た2案から、りんが選んだ。
 // 対応エリアの文字を金額より大きくした（兄：今は目が行かない）。写真に「イメージです」を添えた。
+// 2026-11-15、メインの対応エリアは「群馬県」だけにした（りん。東毛・中毛・西毛の書き方は、市町村の回答が来るまで店舗情報・エリアの欄だけに残す）。
 
 import Image from "next/image";
-import { SERVICE_CATEGORIES, SERVICE_AREA_NOTE } from "../../lib/content";
+import { SERVICE_CATEGORIES } from "../../lib/content";
 import { PHOTOS } from "../../lib/photos";
 import { SHOP_PHONE } from "../../lib/shopInfo";
 import { PhoneLink } from "../PhoneLink";
@@ -51,7 +52,7 @@ export default function Hero() {
             <span className="t-heading">
               <span className="font-bold text-navy">対応エリア：</span>
               <span className="font-bold underline decoration-brand-red decoration-2 underline-offset-4">
-                群馬県 {SERVICE_AREA_NOTE}
+                群馬県
               </span>
             </span>
           </p>
