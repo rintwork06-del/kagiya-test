@@ -32,7 +32,6 @@ export default function Direct() {
             </p>
             <p className="t-body text-slate-700">
               {SHOP_NAME}は、群馬で個人で営業している鍵屋です。お電話を受けた本人が、そのまま現地に伺って作業します。
-              お電話の時点で状況をくわしくうかがえるので、伺ってからの話の食い違いが起きにくくなります。
             </p>
             <p className="t-note text-slate-500">
               作業中などで電話に出られないときは、折り返しご連絡します。
