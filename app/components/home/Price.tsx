@@ -8,19 +8,14 @@ import SectionTitle from "./SectionTitle";
 export default function Price() {
   return (
     <section id="price" className="w-full bg-white">
-      {/* 3つのお約束 */}
+      {/* 3つのお約束（2026-11-15、りん：料金の目安と同じく、上に見出し・下にお約束の形にした。背景の黄色はそのまま） */}
       <div className="w-full border-y border-slate-300 bg-cream">
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 px-5 py-10 md:flex-row md:items-center">
-          <div className="flex flex-col gap-1 md:w-1/3">
-            <p className="t-note font-bold text-brand-red">3つのお約束</p>
-            <p className="t-heading font-bold text-navy">
-              作業の前に<span className="text-brand-red">総額</span>をお伝えします
-            </p>
-          </div>
-          <ul className="grid flex-1 gap-3 sm:grid-cols-3">
+        <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 py-14">
+          <SectionTitle title="作業の前に総額をお伝えします" />
+          <ul className="grid gap-3 sm:grid-cols-3">
             {PROMISES.map((p, i) => (
-              <li key={p.title} className="flex flex-col gap-1 border border-slate-300 bg-white px-4 py-3">
-                <span className="t-note font-bold text-brand-red">お約束 {i + 1}</span>
+              <li key={p.title} className="flex flex-col gap-1 border border-slate-300 bg-white px-4 py-4">
+                <span className="t-body font-bold text-brand-red">お約束 {i + 1}</span>
                 <span className="t-body font-bold text-navy">{p.title}</span>
                 <span className="t-note text-slate-600">{p.detail}</span>
               </li>
