@@ -9,7 +9,7 @@ import hero from "../../public/images/hero.jpg"; //       作業服の職人が�
 import house from "../../public/images/house.jpg"; //     玄関ドアの鍵の作業
 import car from "../../public/images/car.jpg"; //         車のドアの鍵の作業
 import phone from "../../public/images/phone.jpg"; //     バンの運転席で電話に出る
-import safe from "../../public/images/safe.jpg"; //       家庭用の金庫の作業
+import safe from "../../public/images/safe.jpg"; //       金庫の作業
 import auction from "../../public/images/auction.jpg"; // 空き家の玄関で鍵を交換する
 
 export const PHOTOS = {
