@@ -12,7 +12,10 @@
 //   フォームから送っても急ぎには対応できない可能性があるため）。上の一文「お急ぎの方はお電話ください」とあわせて両方残す（りん）。
 // 2026-11-30、送信をGASのウェブアプリとreCAPTCHAにつないだ（中身は app/lib/inquiry.ts）。
 //   reCAPTCHA はページを開いた時点では読まず、フォームに触れたときに読む（表示の速さのため）。
-//   スパムと判定されたときの見せ方は、まだ決めていない（兄に仕様を出す）。今は「送れなかった」と同じ表示。
+// 2026-12-01、送れなかったときの見せ方を決めた（りん。案B）。スパムと判定されたときも、入力の不備・通信の失敗と同じ表示にし、
+//   その下に電話のボタンを出す。reCAPTCHAは人をスパムと間違えることがあり、弾かれたお客さんがその場で電話できるようにするため。
+//   「送れたふり」はしない（間違えて弾かれた人が、来ない折り返しを待ち続けるため）。
+//   「もう一度お試しください」も書かない（すぐ送り直しても判定はたいてい変わらず、電話の方が確実なため）。
 //
 // 「24時間受付」について（2026-08-17）：フォームは仕組み上いつでも送れるので事実として書ける。
 // ただし実際の対応は営業時間内のみ。「24時間対応」と読み違えられないよう、受付と対応を必ず並べて書く。
@@ -20,6 +23,9 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import SectionTitle from "./SectionTitle";
 import { loadRecaptcha, sendInquiry } from "../../lib/inquiry";
+import { PhoneLink } from "../PhoneLink";
+import { PhoneIcon } from "../Icons";
+import { SHOP_PHONE } from "../../lib/shopInfo";
 
 // 入力欄の見た目。エラーのときだけ枠を赤くする
 const INPUT =
@@ -203,9 +209,18 @@ export default function Contact() {
           </Field>
 
           {status === "failed" && (
-            <p role="alert" className="t-body border border-brand-red bg-red-50 px-4 py-3 text-brand-red">
-              申し訳ありません。送信できませんでした。お手数ですが、お電話でご連絡ください。
-            </p>
+            <div
+              role="alert"
+              className="flex flex-col items-center gap-3 border border-brand-red bg-red-50 px-4 py-4"
+            >
+              <p className="t-body text-brand-red">
+                申し訳ありません。送信できませんでした。お手数ですが、お電話でご連絡ください。
+              </p>
+              <PhoneLink className="flex items-center gap-2 bg-brand-red px-6 py-3 font-bold text-white transition hover:brightness-110">
+                <PhoneIcon className="h-5 w-5" />
+                {SHOP_PHONE}
+              </PhoneLink>
+            </div>
           )}
 
           <button
