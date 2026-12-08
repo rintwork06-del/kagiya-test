@@ -39,7 +39,6 @@ export function KeyIcon(props: IconProps) {
   );
 }
 
-// 現在は未使用。営業時間の明示で使う想定のため残している（2026-09-04）。
 export function CheckIcon(props: IconProps) {
   return (
     <svg {...base(props)}>
@@ -48,16 +47,6 @@ export function CheckIcon(props: IconProps) {
   );
 }
 
-export function CrossIcon(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M6 6l12 12M18 6 6 18" />
-    </svg>
-  );
-}
-
-// 現在は未使用。タスク「対応場所・対応エリアの明示」で使う想定のため残している
-// （エリア範囲はオーナー確認待ち。2026-09-04）。
 export function MapPinIcon(props: IconProps) {
   return (
     <svg {...base(props)}>

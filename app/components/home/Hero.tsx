@@ -27,7 +27,8 @@ export default function Hero() {
         src={PHOTOS.hero}
         alt="鍵を手にした鍵職人"
         fill
-        priority
+        preload
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover object-right-top"
       />

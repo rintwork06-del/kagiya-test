@@ -20,7 +20,7 @@
 // 「24時間受付」について（2026-08-17）：フォームは仕組み上いつでも送れるので事実として書ける。
 // ただし実際の対応は営業時間内のみ。「24時間対応」と読み違えられないよう、受付と対応を必ず並べて書く。
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type SubmitEvent } from "react";
 import SectionTitle from "./SectionTitle";
 import { loadRecaptcha, sendInquiry } from "../../lib/inquiry";
 import { PhoneLink } from "../PhoneLink";
@@ -77,7 +77,7 @@ export default function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "failed">("idle");
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const found = validate(form);
