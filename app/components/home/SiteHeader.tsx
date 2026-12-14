@@ -4,8 +4,9 @@
 // 2026-11-11、一番上にあった細い帯（一言と、店舗情報・対応エリアへのリンク）を消した
 // （兄：リンクが下のメニューと同じで意味がない）。
 // 店名の左の鍵のアイコンは付けない（2026-11-08、兄「いらんくない」）。
+// 2026-12-14、店名の上の一文を青から紺にした（文字の色を3色以内にするため）。
 
-import { SHOP_NAME, SHOP_PHONE } from "../../lib/shopInfo";
+import { SHOP_NAME, SHOP_PHONE, HOURS, CLOSED_DAYS } from "../../lib/shopInfo";
 import { PhoneLink } from "../PhoneLink";
 import { PhoneIcon } from "../Icons";
 
@@ -24,13 +25,13 @@ export default function SiteHeader() {
       <header className="w-full bg-white">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-5 py-3">
           <div className="flex flex-col">
-            <p className="t-note font-bold text-blue">群馬県の鍵のトラブルに対応</p>
+            <p className="t-note font-bold text-navy">群馬県の鍵のトラブルに対応</p>
             <p className="t-heading font-bold text-navy">{SHOP_NAME}</p>
           </div>
           <div className="flex items-center">
             <p className="t-note mr-3 hidden flex-col justify-center text-right leading-tight text-slate-600 sm:flex">
-              <span className="font-bold text-navy">営業時間 7:00〜22:00</span>
-              <span>不定休</span>
+              <span className="font-bold text-navy">営業時間 {HOURS}</span>
+              <span>{CLOSED_DAYS}</span>
             </p>
             <PhoneLink className="flex items-center gap-2 bg-brand-red px-3 py-2 font-bold text-white transition hover:brightness-110 sm:px-5">
               <PhoneIcon className="h-5 w-5" />

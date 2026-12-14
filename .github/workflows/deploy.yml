@@ -1,4 +1,6 @@
-name: Deploy to GitHub Pages
+# main に push すると、サイトを作り直して GitHub Pages に公開する。
+# 手で動かすときは、GitHub の Actions の画面から（workflow_dispatch）。
+name: GitHub Pages に公開
 
 on:
   push:
@@ -18,16 +20,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: コードを取ってくる
         uses: actions/checkout@v4
-      - name: Setup Node
+      - name: Node.js を用意する
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: "npm"
-      - name: Install dependencies
+      - name: 使う部品を入れる（package-lock.json のとおり）
         run: npm ci
-      - name: Build (static export)
+      - name: サイトを作る（静的なファイルを out/ に書き出す）
         run: npm run build
         # 店舗情報（屋号・代表者名・電話番号・住所）はGitHub Secretsから渡す。
         # 値はリポジトリに置かない（ローカルでは.env.localから読む）
@@ -36,9 +38,9 @@ jobs:
           NEXT_PUBLIC_OWNER_NAME: ${{ secrets.NEXT_PUBLIC_OWNER_NAME }}
           NEXT_PUBLIC_SHOP_PHONE: ${{ secrets.NEXT_PUBLIC_SHOP_PHONE }}
           NEXT_PUBLIC_SHOP_ADDRESS: ${{ secrets.NEXT_PUBLIC_SHOP_ADDRESS }}
-      - name: Setup Pages
+      - name: GitHub Pages の準備
         uses: actions/configure-pages@v5
-      - name: Upload artifact
+      - name: 作ったファイルを渡す
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
@@ -50,6 +52,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     steps:
-      - name: Deploy to GitHub Pages
+      - name: GitHub Pages に公開する
         id: deployment
         uses: actions/deploy-pages@v4

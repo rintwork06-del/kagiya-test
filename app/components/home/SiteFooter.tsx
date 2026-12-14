@@ -2,8 +2,9 @@
 // 下に、画面の一番下にいつも出ている電話のバーの分の余白をとる（2026-11-09、白い隙間の修正）。
 // 2026-11-11、下の余白＝電話バーの高さ（スマホ79px・PC65px）＋20px にした。「© 店名」の上の線との間（pt-5＝20px）と、
 // 電話バーとの間を同じにするため（兄：一番下までスクロールしたときの重なりに違和感）。
+// 2026-12-14、文字を大きくしたらスマホの電話バーが85pxになったので、スマホの余白を105pxにした（PCは65pxのまま）。
 
-import { SHOP_NAME, SHOP_PHONE } from "../../lib/shopInfo";
+import { SHOP_NAME, SHOP_PHONE, HOURS, CLOSED_DAYS } from "../../lib/shopInfo";
 import { PhoneLink } from "../PhoneLink";
 import { PhoneIcon } from "../Icons";
 
@@ -17,14 +18,14 @@ const LINKS = [
 
 export default function SiteFooter() {
   return (
-    <footer className="w-full bg-navy pb-[99px] text-white sm:pb-[85px]">
+    <footer className="w-full bg-navy pb-[105px] text-white sm:pb-[85px]">
       <div className="mx-auto grid w-full max-w-5xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-2">
           <p className="t-heading font-bold">{SHOP_NAME}</p>
           <p className="t-note text-white/80">
             群馬県の鍵のトラブルに対応
             <br />
-            営業時間 7:00〜22:00（不定休）
+            営業時間 {HOURS}（{CLOSED_DAYS}）
           </p>
         </div>
         <div className="flex flex-col gap-2">

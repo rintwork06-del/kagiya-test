@@ -24,13 +24,14 @@ export function PhoneLink({
   className?: string;
   children: ReactNode;
 }) {
-  const openDialog = (e: MouseEvent<HTMLAnchorElement>) => {
+  // 押したらすぐ発信せず、確認の画面を開く
+  function openDialog(e: MouseEvent<HTMLAnchorElement>) {
     const dialog = document.getElementById(DIALOG_ID);
     if (dialog instanceof HTMLDialogElement) {
       e.preventDefault();
       dialog.showModal();
     }
-  };
+  }
 
   return (
     <a href={SHOP_PHONE_TEL_HREF} onClick={openDialog} className={className}>

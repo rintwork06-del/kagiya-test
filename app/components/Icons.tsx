@@ -56,7 +56,7 @@ export function MapPinIcon(props: IconProps) {
   );
 }
 
-// --- 対応サービス用（SERVICE_MENUのicon名と対応） ---
+// --- 対応サービス用（content.ts の SERVICE_CATEGORIES の icon の名前と対応） ---
 
 export function CarIcon(props: IconProps) {
   return (

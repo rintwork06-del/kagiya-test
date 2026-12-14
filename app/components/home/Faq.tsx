@@ -1,5 +1,6 @@
 // よくあるご質問。質問の中身は content.ts の FAQ_ITEMS。
 // HTML標準の <details>（押すと開く箱）を使っているので、JavaScriptなしで開閉する。
+// 2026-12-14、右の「＋」を青から紺にした（文字の色を3色以内にするため）。
 
 import { FAQ_ITEMS } from "../../lib/content";
 import SectionTitle from "./SectionTitle";
@@ -18,7 +19,7 @@ export default function Faq() {
                 </span>
                 <span className="t-body flex-1 font-bold text-navy">{item.q}</span>
                 {/* 開くと「＋」が45度回って「×」に見える */}
-                <span className="t-body shrink-0 text-blue transition-transform group-open:rotate-45">
+                <span className="t-body shrink-0 text-navy transition-transform group-open:rotate-45">
                   ＋
                 </span>
               </summary>

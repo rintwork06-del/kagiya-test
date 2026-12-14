@@ -9,11 +9,14 @@
 // 対応エリアの文字を金額より大きくした（兄：今は目が行かない）。写真に「イメージです」を添えた。
 // 2026-11-15、写真の位置を右上にそろえた（りん：横幅を変えると上が切れて、おでこが上に逃げていくため。切れるのは下側にした）。
 // 2026-11-15、メインの対応エリアは「群馬県」だけにした（りん）。同日、店舗情報・フッター・エリアの欄からも東毛・中毛・西毛を外した。市町村の回答が来たら考え直す。
+// 2026-12-14、金額の下の一文に「出張費込み」を足した（料金の欄の一文と合わせた）。
+//   その下の「創業8年・経験15年以上。お電話を受けた本人が伺います。」から年数を外した（年数は数字の帯の1か所だけにする。兄）。
+//   「本人」はお客さん自身にも読めるので「電話に出た職人」にした（兄の指摘、言い方はりん）。
 
 import Image from "next/image";
 import { SERVICE_CATEGORIES } from "../../lib/content";
 import { PHOTOS } from "../../lib/photos";
-import { SHOP_PHONE } from "../../lib/shopInfo";
+import { SHOP_PHONE, HOURS, CLOSED_DAYS } from "../../lib/shopInfo";
 import { PhoneLink } from "../PhoneLink";
 import { PhoneIcon, MapPinIcon } from "../Icons";
 import ImageNote from "./ImageNote";
@@ -63,7 +66,7 @@ export default function Hero() {
               <span className="font-bold text-navy">鍵開け </span>
               <span className="t-body font-bold text-brand-red">{UNLOCK_PRICE}</span>
               <span className="t-note block text-slate-500">
-                税込の目安です。作業の前に金額をお伝えします
+                出張費込み・税込の目安です。作業の前に金額をお伝えします
               </span>
             </p>
             <a
@@ -76,7 +79,7 @@ export default function Hero() {
         </div>
 
         <p className="t-body max-w-xl font-bold text-slate-700">
-          創業8年・経験15年以上。お電話を受けた本人が伺います。
+          電話に出た職人が、そのまま伺います
         </p>
 
         {/* 電話とお問い合わせ（お問い合わせは、ページ下のフォームへ移動する） */}
@@ -92,7 +95,7 @@ export default function Hero() {
             お問い合わせ ↓
           </a>
         </div>
-        <p className="t-note text-slate-600">営業時間 7:00〜22:00（不定休）</p>
+        <p className="t-note text-slate-600">営業時間 {HOURS}（{CLOSED_DAYS}）</p>
       </div>
     </section>
   );

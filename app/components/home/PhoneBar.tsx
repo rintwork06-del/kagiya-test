@@ -2,7 +2,7 @@
 // 2026-11-09、色を新しい作りに合わせた（紺地に赤いボタン）。
 // 2026-11-11、電話に出られないことがある旨の一文を外した（電話を押したときの画面に移した）。
 
-import { SHOP_PHONE } from "../../lib/shopInfo";
+import { SHOP_PHONE, HOURS } from "../../lib/shopInfo";
 import { PhoneLink } from "../PhoneLink";
 import { PhoneIcon } from "../Icons";
 
@@ -14,7 +14,7 @@ export default function PhoneBar() {
           <PhoneIcon className="h-5 w-5" />
         </span>
         <span className="flex flex-col leading-tight sm:flex-row sm:items-baseline sm:gap-3">
-          <span className="t-note text-white/75">鍵のトラブルはお電話で（7:00〜22:00）</span>
+          <span className="t-note text-white/75">鍵のトラブルはお電話で（{HOURS}）</span>
           <span className="t-heading font-bold tracking-wide">{SHOP_PHONE}</span>
         </span>
       </PhoneLink>

@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FGロックサービス ホームページ
 
-## Getting Started
+群馬県の鍵屋「FGロックサービス」のホームページのコードです。
 
-First, run the development server:
+- 公開URL：https://fg-lock.okinan.com/
+- 作り：Next.js（React）で作り、静的なファイルに書き出して GitHub Pages で公開しています
+- 見た目：Tailwind CSS。色と文字の大きさは `app/globals.css` だけで決めています
+
+## フォルダの中身
+
+| 場所 | 何があるか |
+| --- | --- |
+| `app/page.tsx` | トップページ（`/`）。中身は `app/components/home/HomePage.tsx` |
+| `app/components/home/` | トップページのセクション（ヘッダー・メイン・料金・お問い合わせなど）を1つずつ分けたもの |
+| `app/components/` | 電話のリンクとアイコンなど、いくつもの場所で使う部品 |
+| `app/lib/content.ts` | サイトに載せる文章・料金・よくあるご質問のデータ |
+| `app/lib/shopInfo.ts` | 店名・電話番号・住所・営業時間など、店の基本情報 |
+| `app/lib/photos.ts` | サイトで使う写真（実物は `public/images/`） |
+| `app/lib/inquiry.ts` | お問い合わせフォームの送信（Google Apps Script と reCAPTCHA） |
+| `gas/form.gs` | お問い合わせを受け取る Google Apps Script の控え（本体は Google 側にある） |
+| `.github/workflows/deploy.yml` | `main` に push したときに、サイトを作って公開する手順 |
+| `public/google….html` | Google Search Console の所有確認のファイル（消さない） |
+
+## 手元で動かす
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # 使う部品を入れる（初めてのときだけ）
+npm run dev      # 手元で表示する → http://localhost:3000
+npm run build    # 公開用のファイルを out/ に作る
+npm run lint     # コードの書き方を点検する
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 店の情報（個人の情報）の扱い
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+店名・代表者名・電話番号・住所は、このリポジトリに書きません（公開されているため）。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 手元：`.env.local` に書く（Git の管理外。書き方は `.env.local.example`）
+- 公開：GitHub の Secrets に入れ、`deploy.yml` でサイトを作るときに渡す
