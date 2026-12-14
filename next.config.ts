@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // AIで next dev を動かしたときに、AGENTS.md・CLAUDE.md（AI向けの案内）を自動で作らない。
+  // サイトに要らないファイルなので、2026-12-14に消した（りん：サイトに必要ないものは全て消す）
+  agentRules: false,
 };
 
 export default nextConfig;

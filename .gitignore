@@ -1,6 +1,6 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Git で管理しないファイル（GitHub に上げないもの）。
 
-# dependencies
+# 使う部品（npm install で入る）
 /node_modules
 /.pnp
 .pnp.*
@@ -10,33 +10,32 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# テストの結果
 /coverage
 
-# next.js
+# Next.js が作るもの（手元の表示用・公開用のファイル）
 /.next/
 /out/
 
-# production
+# 組み立ての結果
 /build
 
-# misc
+# そのほか
 .DS_Store
 *.pem
 
-# debug
+# エラーの記録
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# 店の情報など、手元だけに置く値（.env.local）
 .env*
-!.env.local.example
 
-# vercel
+# Vercel の設定（使っていないが、念のため）
 .vercel
 
-# typescript
+# TypeScript が作るもの
 *.tsbuildinfo
 next-env.d.ts

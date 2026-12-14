@@ -3,7 +3,7 @@
 // 店名・代表者名・電話番号・住所は、コードに書かず環境変数から読む
 // （公開リポジトリに個人の情報を置かないため。手元は .env.local、公開のときは GitHub Secrets から渡す。
 // 渡し方は .github/workflows/deploy.yml）。環境変数が無いときは、仮の値を出す。
-// .env.local は Git の管理外で、Claude Code にも開かせない。書き方は .env.local.example。
+// .env.local は Git の管理外で、Claude Code にも開かせない。使う名前は README.md の「店の情報（個人の情報）の扱い」。
 //
 // 営業時間と休業日は個人の情報ではないので、下にそのまま書く（2026-12-14、各ファイルに書いていたのをここに集めた）。
 
