@@ -79,7 +79,7 @@ export default function Hero() {
         </div>
 
         <p className="t-body max-w-xl font-bold text-slate-700">
-          電話に出た職人が、そのまま伺います
+          電話に出た職人がそのまま伺います
         </p>
 
         {/* 電話とお問い合わせ（お問い合わせは、ページ下のフォームへ移動する） */}

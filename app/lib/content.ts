@@ -116,7 +116,7 @@ export const PRICE_NOTE =
 export const COMPARISON_ROWS = [
   {
     item: "お電話",
-    ours: "電話に出た職人が、そのまま現地に伺います",
+    ours: "電話に出た職人がそのまま現地に伺います",
     others: "電話の受付と、実際に作業する業者が別のことも",
   },
   {
