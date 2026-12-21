@@ -22,7 +22,7 @@
 // 「24時間受付」について（2026-08-17）：フォームは仕組み上いつでも送れるので事実として書ける。
 // ただし実際の対応は営業時間内のみ。「24時間対応」と読み違えられないよう、受付と対応を必ず並べて書く。
 
-import { useEffect, useRef, useState, type ReactNode, type SubmitEvent } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type SubmitEvent } from "react";
 import SectionTitle from "./SectionTitle";
 import { loadRecaptcha, sendInquiry } from "../../lib/inquiry";
 import { PhoneLink } from "../PhoneLink";
@@ -243,6 +243,10 @@ export default function Contact() {
 
 // 写真1枚分の欄。選んだ写真の小さな見本と「取り消す」ボタンを出す（2026-11-28、りん。
 // ふつうのファイル欄は、一度選ぶと別の写真で上書きするか、ページを読み込み直すしか消せないため）
+// 2026-12-21、ボタンの横の文字をサイト側で出すようにした。ブラウザが出す文字はSafariだと「ファイル未選択」、
+// Chromeだと「選択されていません」と長く、iPhone SEの幅（375px）で見切れていた（兄の指摘）。
+// 本物のファイル欄は見えなくして、ボタンと文字を自分で描く。文字は短い「ファイル未選択」にそろえ（りん）、
+// 選んだらファイル名を出す。長いファイル名は1行に収め、はみ出す分を「…」で省く。
 function PhotoInput({
   id,
   name,
@@ -256,6 +260,9 @@ function PhotoInput({
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  const [fileName, setFileName] = useState<string | null>(null);
+  const autoId = useId();
+  const inputId = id ?? autoId;
 
   // 見本の画像は一時的なURLで見せる。差し替え・取り消しのときに古いURLを片付ける
   useEffect(() => {
@@ -267,29 +274,43 @@ function PhotoInput({
   function handleChange() {
     const file = inputRef.current?.files?.[0];
     setPreview(file && file.type.startsWith("image/") ? URL.createObjectURL(file) : null);
+    setFileName(file ? file.name : null);
     onChange();
   }
 
   function handleClear() {
     if (inputRef.current) inputRef.current.value = "";
     setPreview(null);
+    setFileName(null);
     onChange();
   }
 
   return (
     <div className="flex flex-wrap items-center gap-3">
+      {/* 本物のファイル欄。見えなくするだけで、キーボードや読み上げからは使える */}
       <input
         ref={inputRef}
-        id={id}
+        id={inputId}
         name={name}
         type="file"
         accept="image/*"
         aria-label={label}
         onChange={handleChange}
-        className="t-note min-w-0 flex-1 font-normal text-slate-700 file:mr-3 file:border file:border-slate-300 file:bg-mist file:px-3 file:py-1.5 file:font-bold file:text-navy"
+        className="peer sr-only"
       />
+      <label
+        htmlFor={inputId}
+        aria-hidden="true"
+        className="t-note shrink-0 cursor-pointer border border-slate-300 bg-mist px-3 py-1.5 font-bold text-navy peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy"
+      >
+        ファイルを選択
+      </label>
+      <span className="t-note min-w-0 flex-1 basis-0 truncate font-normal text-slate-700">
+        {fileName ?? "ファイル未選択"}
+      </span>
+      {/* 見本と「取り消す」は一組にする。狭い画面では、ばらばらに折り返さず、そろって2行目に並ぶ */}
       {preview && (
-        <>
+        <div className="flex items-center gap-3">
           {/* 見本は選んだ人の端末の中だけの画像なので、next/image ではなく img を使う */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={preview} alt={`${label}の見本`} className="h-14 w-14 border border-slate-300 object-cover" />
@@ -300,7 +321,7 @@ function PhotoInput({
           >
             取り消す
           </button>
-        </>
+        </div>
       )}
     </div>
   );
