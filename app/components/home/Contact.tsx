@@ -18,6 +18,8 @@
 //   「もう一度お試しください」も書かない（すぐ送り直しても判定はたいてい変わらず、電話の方が確実なため）。
 // 2026-12-14、フォームの下の赤い一文だけ、少し濃い赤（brand-red-text）にした。背景の薄い水色との差が
 //   基準に少し足りず、PageSpeed のユーザー補助が97だった原因（4.48 → 5.13。globals.css）。
+// 2026-12-24、送れたあとに「お問い合わせ」の位置へ画面を移すようにした。フォームが消えて短い文に変わると、
+//   画面がページの下にずれて「送信しました」が見えず、送れたか分からなかったため。
 //
 // 「24時間受付」について（2026-08-17）：フォームは仕組み上いつでも送れるので事実として書ける。
 // ただし実際の対応は営業時間内のみ。「24時間対応」と読み違えられないよう、受付と対応を必ず並べて書く。
@@ -78,6 +80,12 @@ function validate(form: FormData): Errors {
 export default function Contact() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "failed">("idle");
+  const doneRef = useRef<HTMLElement>(null);
+
+  // 送れたら、「送信しました」が見える位置へ画面を移す（ゆっくり動かさず、すぐに）
+  useEffect(() => {
+    if (status === "done") doneRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [status]);
 
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -105,7 +113,7 @@ export default function Contact() {
 
   if (status === "done") {
     return (
-      <section id="contact" className="w-full bg-mist">
+      <section ref={doneRef} id="contact" className="w-full bg-mist">
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-5 py-16">
           <SectionTitle title="お問い合わせ" />
           <p className="t-body border-t-4 border-navy bg-white px-6 py-8 text-slate-900">
