@@ -25,7 +25,7 @@ jobs:
       - name: Node.js を用意する
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: "npm"
       - name: 使う部品を入れる（package-lock.json のとおり）
         run: npm ci
