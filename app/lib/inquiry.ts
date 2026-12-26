@@ -22,8 +22,6 @@ const RECAPTCHA_ACTION = "contact";
 const PHOTO_MAX_SIDE = 1600;
 const PHOTO_QUALITY = 0.8;
 
-export type SendResult = "ok" | "invalid" | "spam" | "error";
-
 type Grecaptcha = {
   enterprise: {
     ready: (cb: () => void) => void;
@@ -81,8 +79,8 @@ async function shrinkPhoto(file: File): Promise<{ type: string; data: string }> 
   }
 }
 
-// フォームの中身を送る。電話番号は呼ぶ側で数字だけにしておく
-export async function sendInquiry(form: FormData): Promise<SendResult> {
+// フォームの中身を送り、送れたら true を返す。電話番号は呼ぶ側で数字だけにしておく
+export async function sendInquiry(form: FormData): Promise<boolean> {
   try {
     const photos = await Promise.all(
       [form.get("photo1"), form.get("photo2")]
@@ -107,11 +105,10 @@ export async function sendInquiry(form: FormData): Promise<SendResult> {
         token,
       }),
     });
-    const result = (await res.json()) as { ok: boolean; reason?: SendResult };
-    if (result.ok) return "ok";
-    return result.reason === "invalid" || result.reason === "spam" ? result.reason : "error";
+    const result = (await res.json()) as { ok: boolean };
+    return result.ok;
   } catch (err) {
     console.error(err);
-    return "error";
+    return false;
   }
 }

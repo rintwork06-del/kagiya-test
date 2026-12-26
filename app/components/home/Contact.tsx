@@ -13,7 +13,7 @@
 //
 // フォームはいつでも送れるが、対応は営業時間内のみ。「24時間対応」と読み違えられないよう、受付と対応を必ず並べて書く。
 
-import { useEffect, useId, useRef, useState, type ReactNode, type SubmitEvent } from "react";
+import { useEffect, useRef, useState, type ReactNode, type SubmitEvent } from "react";
 import SectionTitle from "./SectionTitle";
 import { loadRecaptcha, sendInquiry } from "../../lib/inquiry";
 import { PhoneLink } from "../PhoneLink";
@@ -92,7 +92,7 @@ export default function Contact() {
 
     form.set("phone", normalizePhone(String(form.get("phone"))));
     setStatus("sending");
-    setStatus((await sendInquiry(form)) === "ok" ? "done" : "failed");
+    setStatus((await sendInquiry(form)) ? "done" : "failed");
   }
 
   // 入力し直したら、その欄のエラーを消す
@@ -199,7 +199,7 @@ export default function Contact() {
             {(["photo1", "photo2"] as const).map((name, i) => (
               <PhotoInput
                 key={name}
-                id={i === 0 ? "contact-photo1" : undefined}
+                id={`contact-${name}`}
                 name={name}
                 label={`写真${i + 1}`}
                 onChange={() => clearError("photos")}
@@ -247,7 +247,7 @@ function PhotoInput({
   label,
   onChange,
 }: {
-  id?: string;
+  id: string;
   name: string;
   label: string;
   onChange: () => void;
@@ -255,8 +255,6 @@ function PhotoInput({
   const inputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
-  const autoId = useId();
-  const inputId = id ?? autoId;
 
   // 見本の画像は一時的なURLで見せる。差し替え・取り消しのときに古いURLを片付ける
   useEffect(() => {
@@ -284,7 +282,7 @@ function PhotoInput({
       {/* 本物のファイル欄。見えなくするだけで、キーボードや読み上げからは使える */}
       <input
         ref={inputRef}
-        id={inputId}
+        id={id}
         name={name}
         type="file"
         accept="image/*"
@@ -293,7 +291,7 @@ function PhotoInput({
         className="peer sr-only"
       />
       <label
-        htmlFor={inputId}
+        htmlFor={id}
         aria-hidden="true"
         className="t-note shrink-0 cursor-pointer border border-slate-300 bg-mist px-3 py-1.5 font-bold text-navy peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-navy"
       >
@@ -303,11 +301,13 @@ function PhotoInput({
         {fileName ?? "ファイル未選択"}
       </span>
       {/* 見本と「取り消す」は一組にする。狭い画面では、ばらばらに折り返さず、そろって2行目に並ぶ */}
-      {preview && (
+      {fileName && (
         <div className="flex items-center gap-3">
-          {/* 見本は選んだ人の端末の中だけの画像なので、next/image ではなく img を使う */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={preview} alt={`${label}の見本`} className="h-14 w-14 border border-slate-300 object-cover" />
+          {/* 見本は画像のときだけ。選んだ人の端末の中だけの画像なので、next/image ではなく img を使う */}
+          {preview && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={preview} alt={`${label}の見本`} className="h-14 w-14 border border-slate-300 object-cover" />
+          )}
           <button
             type="button"
             onClick={handleClear}

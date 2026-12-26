@@ -19,10 +19,6 @@ export const SHOP_PHONE =
 export const SHOP_ADDRESS =
   process.env.NEXT_PUBLIC_SHOP_ADDRESS || "〇〇県〇〇市〇〇 1-2-3";
 
-// 資格情報は「もし存在するなら」の任意項目。未設定時は空文字にし、
-// 空なら店舗情報に行を出さない（components/home/ShopInfo.tsx）。
-export const QUALIFICATIONS = process.env.NEXT_PUBLIC_QUALIFICATIONS || "";
-
 // 電話番号のtel:リンク用（数字と+以外を取り除く）。ダミー値でもリンクとして機能する。
 export const SHOP_PHONE_TEL_HREF = `tel:${SHOP_PHONE.replace(/[^0-9+]/g, "")}`;
 
@@ -31,7 +27,8 @@ export const SITE_URL = "https://fg-lock.okinan.com/";
 
 // 営業時間と休業日。ここだけで決めて、各所はこれを使う。
 //   短く書く所（ヘッダー・メイン・最後の帯・フッター・数字の帯）：HOURS と CLOSED_DAYS
-//   詳しく書く所（店舗情報・よくあるご質問）：CLOSED_DAYS_DETAIL も添える
+//   詳しく書く所（店舗情報）：CLOSED_DAYS_DETAIL も添える
+// 祝日・年末年始の営業は、よくあるご質問（content.ts）の文章にも書いてある。変えるときは合わせる。
 export const OPEN_TIME = "7:00";
 export const CLOSE_TIME = "22:00";
 export const HOURS = `${OPEN_TIME}〜${CLOSE_TIME}`;

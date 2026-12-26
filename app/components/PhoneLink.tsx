@@ -63,7 +63,6 @@ export function CallDialog() {
           <PhoneIcon className="h-5 w-5" />
           {SHOP_PHONE}
         </a>
-        {/* 電話に出られないことがある旨は、ここだけに出す */}
         <p className="t-note text-left text-slate-600">※{CALLBACK_NOTE}</p>
         <form method="dialog" className="w-full">
           <button

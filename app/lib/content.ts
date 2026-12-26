@@ -15,12 +15,12 @@ export const SERVICE_CATEGORIES = [
     lead: "ご自宅・アパートの鍵のトラブル",
     troubles: ["鍵を失くして家に入れない", "鍵が回りにくい・抜けない", "鍵を交換したい"],
     items: [
-      { icon: "keyhole", name: "鍵開け", price: "8,800円〜" },
-      { icon: "swap", name: "鍵交換", price: "16,500円〜" },
+      { name: "鍵開け", price: "8,800円〜" },
+      { name: "鍵交換", price: "16,500円〜" },
       // 「鍵が回りにくい」「鍵が抜けない」などの修理
-      { icon: "key", name: "鍵の修理", price: "8,800円〜" },
+      { name: "鍵の修理", price: "8,800円〜" },
       // 鍵の無い所に新しく付ける・補助錠を付ける
-      { icon: "keys", name: "鍵の取り付け", price: "お見積り" },
+      { name: "鍵の取り付け", price: "お見積り" },
     ],
     note: "鍵交換はMIWA・GOAL・SHOWA・WEST・KABA・YKK・LIXILなどに対応しています",
     caution: "鍵穴から鍵を作る作業は、鍵によっては対応できない場合があります",
@@ -32,10 +32,10 @@ export const SERVICE_CATEGORIES = [
     lead: "車内に置き忘れた・失くしてしまった",
     troubles: ["鍵を車の中に閉じ込めた", "車の鍵を失くした", "バイクの鍵を失くした"],
     items: [
-      { icon: "car", name: "車の鍵開け", price: "8,800円〜" },
-      { icon: "carKey", name: "車の鍵作成", price: "16,500円〜" },
-      { icon: "key", name: "バイクの鍵開け", price: "16,500円〜" },
-      { icon: "carKey", name: "バイクの鍵作成", price: "16,500円〜" },
+      { name: "車の鍵開け", price: "8,800円〜" },
+      { name: "車の鍵作成", price: "16,500円〜" },
+      { name: "バイクの鍵開け", price: "16,500円〜" },
+      { name: "バイクの鍵作成", price: "16,500円〜" },
     ],
     note: null,
     caution:
@@ -48,8 +48,8 @@ export const SERVICE_CATEGORIES = [
     lead: "金庫が開かなくなったときに",
     troubles: ["金庫の鍵を失くした", "ダイヤルの番号を忘れた"],
     items: [
-      { icon: "dial", name: "鍵開け（ダイヤル式）", price: "16,500円〜" },
-      { icon: "keyhole", name: "鍵開け（鍵穴）", price: "8,800円〜" },
+      { name: "鍵開け（ダイヤル式）", price: "16,500円〜" },
+      { name: "鍵開け（鍵穴）", price: "8,800円〜" },
     ],
     note: null,
     caution: null,
@@ -66,9 +66,7 @@ export const AUCTION_SERVICE = {
   note: "別途、作業費用がかかります",
 } as const;
 
-export type ServiceIconKey =
-  | (typeof SERVICE_CATEGORIES)[number]["icon"]
-  | (typeof SERVICE_CATEGORIES)[number]["items"][number]["icon"];
+export type ServiceIconKey = (typeof SERVICE_CATEGORIES)[number]["icon"];
 
 // 料金表の見出しの下に置く一文。「◯円〜」だけを大きく見せず、何で変わるか・いつ金額が分かるかを添える。
 // 現地でキャンセルのときの出張費は、よくあるご質問と依頼の流れに書いている。
@@ -90,8 +88,8 @@ export const COMPARISON_ROWS = [
   },
 ] as const;
 
-// 電話に出られないことがある旨の一文。電話番号を押したときの画面（PhoneLink.tsx の CallDialog）だけに出す
-// （あちこちに出すと「つながらない店」に見えるため）。
+// 電話に出られないことがある旨の一文。電話番号を押したときの画面（PhoneLink.tsx の CallDialog）に出す。
+// 同じ趣旨の文は「当店について」（Direct.tsx）にもある。これ以上は増やさない（「つながらない店」に見えるため）。
 export const CALLBACK_NOTE = "個人店のため、作業中などで電話に出られないことがあります。折り返しご連絡します";
 
 // 3つのお約束。作業中に想定外のことが起きれば追加料金はかかるので、「見積もり以上はいただきません」とは書かない。

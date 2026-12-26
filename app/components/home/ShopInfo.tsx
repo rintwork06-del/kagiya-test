@@ -6,7 +6,6 @@ import {
   SHOP_NAME,
   SHOP_PHONE,
   SHOP_ADDRESS,
-  QUALIFICATIONS,
   HOURS,
   CLOSED_DAYS,
   CLOSED_DAYS_DETAIL,
@@ -21,7 +20,6 @@ export default function ShopInfo() {
     { label: "住所", value: SHOP_ADDRESS },
     { label: "営業時間", value: `${HOURS}（${CLOSED_DAYS}・${CLOSED_DAYS_DETAIL}）` },
     { label: "対応エリア", value: "群馬県" },
-    ...(QUALIFICATIONS ? [{ label: "資格", value: QUALIFICATIONS }] : []),
   ];
 
   return (
