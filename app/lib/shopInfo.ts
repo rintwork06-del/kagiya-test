@@ -3,9 +3,9 @@
 // 店名・代表者名・電話番号・住所は、コードに書かず環境変数から読む
 // （公開リポジトリに個人の情報を置かないため。手元は .env.local、公開のときは GitHub Secrets から渡す。
 // 渡し方は .github/workflows/deploy.yml）。環境変数が無いときは、仮の値を出す。
-// .env.local は Git の管理外で、Claude Code にも開かせない。使う名前は README.md の「店の情報（個人の情報）の扱い」。
+// 使う名前は README.md の「店の情報（個人の情報）の扱い」。
 //
-// 営業時間と休業日は個人の情報ではないので、下にそのまま書く（2026-12-14、各ファイルに書いていたのをここに集めた）。
+// 営業時間と休業日は個人の情報ではないので、下にそのまま書く。
 
 export const SHOP_NAME =
   process.env.NEXT_PUBLIC_SHOP_NAME || "〇〇鍵屋";
@@ -29,8 +29,7 @@ export const SHOP_PHONE_TEL_HREF = `tel:${SHOP_PHONE.replace(/[^0-9+]/g, "")}`;
 // 公開しているURL（検索エンジン向けの店舗データに使う。app/components/home/StructuredData.tsx）
 export const SITE_URL = "https://fg-lock.okinan.com/";
 
-// 営業時間と休業日（2026-11-28のオーナーの記入：「不定休(年末年始も営業)」・祝日も営業）。
-// 2026-12-14、サイトの中で書き方がばらばらだった（兄のAI「食い違っている」）ので、ここだけで決めて、各所はこれを使う。
+// 営業時間と休業日。ここだけで決めて、各所はこれを使う。
 //   短く書く所（ヘッダー・メイン・最後の帯・フッター・数字の帯）：HOURS と CLOSED_DAYS
 //   詳しく書く所（店舗情報・よくあるご質問）：CLOSED_DAYS_DETAIL も添える
 export const OPEN_TIME = "7:00";

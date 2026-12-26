@@ -1,5 +1,4 @@
-// 当店の特長（2026-11-09）。箱は2026-11-15から3つ。中身は content.ts の STRENGTHS（記入欄で回答済みの事実だけ）。
-// 2026-12-14、スマホでは1列にした（文字を18pxにしたら、2列では1行に3〜4文字しか入らず読みにくかったため）。
+// 当店の特長。中身は content.ts の STRENGTHS。スマホでは1列、それより広い画面では3列。
 
 import { STRENGTHS } from "../../lib/content";
 import { SHOP_NAME } from "../../lib/shopInfo";

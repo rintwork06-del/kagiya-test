@@ -1,6 +1,5 @@
 // よくあるご質問。質問の中身は content.ts の FAQ_ITEMS。
 // HTML標準の <details>（押すと開く箱）を使っているので、JavaScriptなしで開閉する。
-// 2026-12-14、右の「＋」を青から紺にした（文字の色を3色以内にするため）。
 
 import { FAQ_ITEMS } from "../../lib/content";
 import SectionTitle from "./SectionTitle";

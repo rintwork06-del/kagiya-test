@@ -1,6 +1,6 @@
-// お問い合わせフォームの送信（2026-11-30）。
-// サイト（ブラウザ）→ GASのウェブアプリ（りんのアカウントの「fg-lock フォーム」）へ直接送る。
-// GASの側のコードの控えは gas/form.gs。調べた決まりは、秘書の 活動/Web制作/鍵屋の依頼/リサーチ/GASのウェブアプリ_2026-11-28.md。
+// お問い合わせフォームの送信。
+// サイト（ブラウザ）→ GAS（Google Apps Script）のウェブアプリへ直接送る。
+// GASの側のコードの控えは gas/form.gs。
 //
 // ここに書く2つの値は、どちらもブラウザに渡る公開の値（秘密ではない）。
 // メールアドレスとAPIキーは、GASのスクリプト プロパティにだけ置いている。
@@ -12,7 +12,7 @@ const GAS_URL =
 // reCAPTCHA の鍵（Google Cloud のプロジェクト「fg-lock」）。本番の鍵（許可するドメインは fg-lock.okinan.com だけ）。
 // GASのプロパティ RECAPTCHA_SITE_KEY と必ず同じにする（そろっていないと、すべて送れなくなる）。
 // 手元（localhost）で試すときは、テスト用の鍵 6Lc2XzYuAAAAAE2aI3Aup1zqErKKngIJGEZCiwld（点数が0.1に固定・localhost可）に
-// 替え、GASのプロパティも RECAPTCHA_SITE_KEY をテスト用の鍵に、SCORE_THRESHOLD を 0.1 にする（2026-11-30に試した形）
+// 替え、GASのプロパティも RECAPTCHA_SITE_KEY をテスト用の鍵に、SCORE_THRESHOLD を 0.1 にする
 const RECAPTCHA_SITE_KEY = "6LcyXzYuAAAAAKVPpkmEQTTdnS0vvBA2tx9RMS35";
 
 // GASの側と同じ名前にする（gas/form.gs の EXPECTED_ACTION）

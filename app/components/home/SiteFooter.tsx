@@ -1,8 +1,6 @@
-// フッター（2026-11-09）。紺地。4列：店の情報／サービス／対応エリア／電話。
-// 下に、画面の一番下にいつも出ている電話のバーの分の余白をとる（2026-11-09、白い隙間の修正）。
-// 2026-11-11、下の余白＝電話バーの高さ（スマホ79px・PC65px）＋20px にした。「© 店名」の上の線との間（pt-5＝20px）と、
-// 電話バーとの間を同じにするため（兄：一番下までスクロールしたときの重なりに違和感）。
-// 2026-12-14、文字を大きくしたらスマホの電話バーが85pxになったので、スマホの余白を105pxにした（PCは65pxのまま）。
+// フッター。紺地。4列：店の情報／サービス／対応エリア／電話。
+// 下の余白は、いつも出ている電話のバー（PhoneBar.tsx）に隠れないための分。
+// 電話のバーの高さ（スマホ85px・PC65px）＋20px。
 
 import { SHOP_NAME, SHOP_PHONE, HOURS, CLOSED_DAYS } from "../../lib/shopInfo";
 import { PhoneLink } from "../PhoneLink";
@@ -44,7 +42,6 @@ export default function SiteFooter() {
         </div>
         <div className="flex flex-col gap-2">
           <p className="t-body font-bold text-white">お電話</p>
-          {/* 2026-11-11、☎の文字をほかと同じ電話のアイコンにし、番号が途中で折り返さないようにした（タブレットで崩れていた） */}
           <PhoneLink className="t-body flex items-center gap-2 whitespace-nowrap font-bold hover:underline">
             <PhoneIcon className="h-5 w-5 shrink-0" />
             {SHOP_PHONE}

@@ -3,8 +3,7 @@ import { SHOP_NAME } from "./lib/shopInfo";
 import "./globals.css";
 
 // ページ全体の外枠。タブの名前（title）と検索結果の説明文（description）もここで決める。
-// 文字はOS標準のフォントを使う（globals.css）。2026-11-09、使っていなかった
-// Next.jsの初期のWebフォント（Geist）の読み込みを外した。
+// 文字はOS標準のフォントを使う（globals.css）。
 
 export const metadata: Metadata = {
   title: `${SHOP_NAME}｜群馬県の鍵屋さんをお探しなら`,

@@ -1,4 +1,4 @@
-// 対応している鍵（2026-11-09）。写真付きのカード4枚と、カードごとのお困りごと。金額は下の料金の欄。
+// 対応している鍵。写真付きのカード4枚と、カードごとのお困りごと。金額は下の料金の欄。
 
 import Image from "next/image";
 import { SERVICE_CATEGORIES, AUCTION_SERVICE } from "../../lib/content";

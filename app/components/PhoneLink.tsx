@@ -1,11 +1,9 @@
 "use client";
 
-// 電話番号のリンクと、押したときに出す確認の画面（2026-11-09）。
+// 電話番号のリンクと、押したときに出す確認の画面。
 //
-// 兄との話し合い（2026-11-08）で決めた形：電話のボタンを押したら、すぐ発信せずに
-// 「お電話の際は『ホームページを見た』とお伝えください」を出し、
-// もう一度「電話をかける」を押すと発信する。ホームページ経由の依頼だと
-// お店に伝わるようにするため。
+// 電話のボタンを押したら、すぐ発信せずに「お電話の際は『ホームページを見た』とお伝えください」を出し、
+// もう一度番号を押すと発信する。ホームページ経由の依頼だとお店に伝わるようにするため。
 //
 // 使い方：電話番号を出す所はすべて <PhoneLink> で囲み、ページに <CallDialog /> を1つ置く。
 // JavaScriptが動かない環境では、ふつうの tel: リンクとしてそのまま発信できる。
@@ -51,7 +49,6 @@ export function CallDialog() {
       className="m-auto w-[calc(100%-3rem)] max-w-sm bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-black/50"
     >
       <div className="flex flex-col items-center gap-4 px-6 py-8 text-center">
-        {/* 2026-11-09、りん：赤で強調する。2026-11-11、※を外した（兄：注釈ではなく、一番伝えたいことなので） */}
         <p className="t-body bg-red-50 px-4 py-3 font-bold text-brand-red">
           お電話の際は
           <br />
@@ -66,7 +63,7 @@ export function CallDialog() {
           <PhoneIcon className="h-5 w-5" />
           {SHOP_PHONE}
         </a>
-        {/* 2026-11-11、電話に出られないことがある旨は、ここだけに出す（兄） */}
+        {/* 電話に出られないことがある旨は、ここだけに出す */}
         <p className="t-note text-left text-slate-600">※{CALLBACK_NOTE}</p>
         <form method="dialog" className="w-full">
           <button

@@ -1,25 +1,23 @@
 // お問い合わせフォームの受け口（Google Apps Script のウェブアプリ）。
 //
-// このファイルは控え。本体は、りんのGoogleアカウントのプロジェクト「fg-lock フォーム」にある
+// このファイルは控え。本体は、Google Apps Script のプロジェクト「fg-lock フォーム」にある
 // （script.google.com。ここを直したら、向こうに貼り直して「デプロイを管理」→ 新しいバージョンで更新する）。
 //
 // 流れ：サイトのフォーム → fetch（text/plain で JSON を送る）→ doPost
 //   1. 中身を確かめる（必須の欄・長さ・写真の枚数と大きさ）
 //   2. reCAPTCHA の点数を確かめる（スパムなら送らない）
-//   3. 通知メールを送る（りん・兄・オーナーの3人。写真は添付）
+//   3. 通知メールを送る（送り先は最大3人。写真は添付）
 //   4. 結果を JSON で返す { ok: true } / { ok: false, reason: "invalid" | "spam" | "error" }
 //
 // メールアドレス・APIキーは、このファイルに書かない（公開リポジトリに控えを置くため）。
 // GASの「プロジェクトの設定」→「スクリプト プロパティ」に入れる：
-//   RECIPIENT_RIN        りんのアドレス
-//   RECIPIENT_ANI        兄のアドレス
-//   RECIPIENT_OWNER      オーナーのアドレス（★テスト中は入れない。本番の直前に入れる。2026-11-28、兄）
+//   RECIPIENT_RIN        通知の送り先（サイトの管理）
+//   RECIPIENT_ANI        通知の送り先（サイトの管理）
+//   RECIPIENT_OWNER      通知の送り先（お店。本番では必ず入れる。入れないとお店に届かない）
 //   RECAPTCHA_API_KEY    Google Cloud の APIキー「fg-lock GAS」
 //   RECAPTCHA_PROJECT_ID Google Cloud のプロジェクトID
 //   RECAPTCHA_SITE_KEY   reCAPTCHA の鍵（サイトの app/lib/inquiry.ts と同じ鍵。本番は本番の鍵）
 //   SCORE_THRESHOLD      （任意）これ未満をスパムとみなす点数。入れなければ 0.5
-//
-// 調べた決まり（上限など）は、秘書の 活動/Web制作/鍵屋の依頼/リサーチ/GASのウェブアプリ_2026-11-28.md。
 
 const EXPECTED_ACTION = "contact"; // サイト側で reCAPTCHA を呼ぶときの action と同じ名前にする
 const MAX_PHOTOS = 2;
@@ -34,8 +32,7 @@ function doPost(e) {
     if (!input) return reply({ ok: false, reason: "invalid" });
 
     const check = checkRecaptcha(data.token);
-    // 判定の中身（点数など）は返さない。2026-11-30のテストでは一時的に返して原因を調べた
-    //（「全員」が使えるウェブアプリのログは、実行数の画面に出ないため）
+    // 判定の中身（点数など）は返さない
     if (!check.human) return reply({ ok: false, reason: "spam" });
 
     sendNotice(input);

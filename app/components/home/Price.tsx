@@ -1,5 +1,4 @@
-// 料金（2026-11-09）。上に「3つのお約束」、下に料金表。
-// 金額は2026-11-30にオーナーの記入で作り直した（content.ts のコメント参照）。
+// 料金。上に「3つのお約束」、下に料金表。中身は content.ts。
 
 import { SERVICE_CATEGORIES, AUCTION_SERVICE, PRICE_NOTE, PROMISES } from "../../lib/content";
 import { ServiceIcon } from "../Icons";
@@ -8,7 +7,7 @@ import SectionTitle from "./SectionTitle";
 export default function Price() {
   return (
     <section id="price" className="w-full bg-white">
-      {/* 3つのお約束（2026-11-15、りん：料金の目安と同じく、上に見出し・下にお約束の形にした。背景の黄色はそのまま） */}
+      {/* 3つのお約束 */}
       <div className="w-full border-y border-slate-300 bg-cream">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 py-14">
           <SectionTitle title="作業の前に金額をお伝えします" />

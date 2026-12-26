@@ -1,4 +1,4 @@
-// ご依頼の流れ（2026-11-09）。中身は content.ts の FLOW_STEPS。
+// ご依頼の流れ。中身は content.ts の FLOW_STEPS。
 
 import { FLOW_STEPS } from "../../lib/content";
 import SectionTitle from "./SectionTitle";
