@@ -11,8 +11,7 @@ const GAS_URL =
 
 // reCAPTCHA の鍵（Google Cloud のプロジェクト「fg-lock」）。本番の鍵（許可するドメインは fg-lock.okinan.com だけ）。
 // GASのプロパティ RECAPTCHA_SITE_KEY と必ず同じにする（そろっていないと、すべて送れなくなる）。
-// 手元（localhost）で試すときは、テスト用の鍵 6Lc2XzYuAAAAAE2aI3Aup1zqErKKngIJGEZCiwld（点数が0.1に固定・localhost可）に
-// 替え、GASのプロパティも RECAPTCHA_SITE_KEY をテスト用の鍵に、SCORE_THRESHOLD を 0.1 にする
+
 const RECAPTCHA_SITE_KEY = "6LcyXzYuAAAAAKVPpkmEQTTdnS0vvBA2tx9RMS35";
 
 // GASの側と同じ名前にする（gas/form.gs の EXPECTED_ACTION）

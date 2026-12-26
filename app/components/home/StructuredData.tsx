@@ -8,7 +8,6 @@
 // 形は schema.org の決まり（https://schema.org/Locksmith）。鍵屋には「Locksmith」という種類がある。
 // 値はサイトに出しているものと同じ所（shopInfo.ts・content.ts）から取るので、画面と食い違わない。
 // 書き方は Next.js の公式の案内どおり、<script type="application/ld+json"> で埋め込む。
-// 確かめ方：Google の「リッチリザルト テスト」に公開ページのURLを入れる。
 
 import { SERVICE_CATEGORIES } from "../../lib/content";
 import {
@@ -20,7 +19,6 @@ import {
   CLOSE_TIME,
 } from "../../lib/shopInfo";
 
-// 営業時間を、決まりの形（"07:00"）にそろえる
 function toHHMM(time: string) {
   return time.padStart(5, "0");
 }
@@ -33,7 +31,6 @@ const data = {
   telephone: SHOP_PHONE,
   address: {
     "@type": "PostalAddress",
-    // 住所は「群馬県…」から書いてあるので、県は addressRegion に分けて、残りを streetAddress に入れる
     streetAddress: SHOP_ADDRESS.replace(/^群馬県\s*/, ""),
     addressRegion: "群馬県",
     addressCountry: "JP",

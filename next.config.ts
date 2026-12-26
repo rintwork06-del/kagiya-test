@@ -7,7 +7,6 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  // next dev を動かしたときに、AI向けの案内のファイル（AGENTS.md・CLAUDE.md）を自動で作らない
   agentRules: false,
 };
 

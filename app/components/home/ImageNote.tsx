@@ -1,6 +1,4 @@
 // 職人が写っている写真の右下に添える「写真はイメージです」。
-// 写真の人物は、実際に伺う職人とは違うため。
-// 親の要素に relative が付いている前提。
 
 export default function ImageNote() {
   return (
