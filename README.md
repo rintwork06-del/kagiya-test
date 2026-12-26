@@ -37,4 +37,11 @@ npm run lint     # コードの書き方を点検する
 - 手元：`.env.local` に書く（Git の管理外）
 - 公開：GitHub の Secrets に入れ、`deploy.yml` でサイトを作るときに渡す
 
-使う名前（`.env.local` と Secrets で同じ）
+使う名前（`.env.local` と Secrets で同じ）：
+
+```
+NEXT_PUBLIC_SHOP_NAME=      店名
+NEXT_PUBLIC_OWNER_NAME=     代表者名
+NEXT_PUBLIC_SHOP_PHONE=     電話番号
+NEXT_PUBLIC_SHOP_ADDRESS=   住所
+```
