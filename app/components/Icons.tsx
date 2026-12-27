@@ -2,10 +2,10 @@
 // 安っぽくなりやすいため、インラインSVGに統一する（外部ライブラリ不使用、
 // 静的エクスポートと相性が良い）。色は currentColor で親要素から継承する。
 
-import type { CSSProperties, ReactElement } from "react";
+import type { ReactElement } from "react";
 import type { ServiceIconKey } from "../lib/content";
 
-type IconProps = { className?: string; style?: CSSProperties };
+type IconProps = { className?: string };
 
 function base(props: IconProps) {
   return {
@@ -18,7 +18,6 @@ function base(props: IconProps) {
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
     className: props.className ?? "h-5 w-5",
-    style: props.style,
   };
 }
 

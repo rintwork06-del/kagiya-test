@@ -68,7 +68,7 @@ function checkInput(data) {
 
 // reCAPTCHA の点数を確かめる（CreateAssessment）。人らしければ human: true
 function checkRecaptcha(token) {
-  if (typeof token !== "string" || !token) return { human: false, detail: "トークンがない" };
+  if (typeof token !== "string" || !token) return { human: false };
   const props = PropertiesService.getScriptProperties();
   const projectId = props.getProperty("RECAPTCHA_PROJECT_ID");
   const apiKey = props.getProperty("RECAPTCHA_API_KEY");
@@ -97,18 +97,16 @@ function checkRecaptcha(token) {
   const result = JSON.parse(res.getContentText());
   const tp = result.tokenProperties || {};
   const score = result.riskAnalysis ? result.riskAnalysis.score : 0;
-  const detail = {
+  console.log("reCAPTCHA", {
     valid: tp.valid,
     invalidReason: tp.invalidReason,
     hostname: tp.hostname,
     action: tp.action,
     score: score,
     threshold: threshold,
-  };
-  console.log("reCAPTCHA", detail);
+  });
   return {
     human: tp.valid === true && tp.action === EXPECTED_ACTION && score >= threshold,
-    detail: detail,
   };
 }
 
