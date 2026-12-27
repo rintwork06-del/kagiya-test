@@ -4,7 +4,7 @@
 //   - 必須は「お名前・電話番号・お問い合わせ内容」の3つ。電話で折り返すため、メールは任意
 //   - 未入力のまま送ろうとしたら、枠を赤くして、その下に赤字で知らせる（送らない）
 //   - 電話番号は、ハイフンや全角の数字が入っても、こちらで直して受け付ける
-//   - 写真は任意で2枚まで（鍵の種類で料金が変わるため）
+//   - 写真は任意で2枚まで（鍵の種類で料金が変わるため）。読み込めない写真があれば、送らずにその写真の下で知らせる
 //   - reCAPTCHA は、フォームに触れたときに読む（表示の速さのため）
 //
 // 送れなかったときは、スパムの判定・入力の不備・通信の失敗のどれでも同じ表示にし、電話のボタンを出す。
@@ -15,7 +15,7 @@
 
 import { useEffect, useRef, useState, type ReactNode, type SubmitEvent } from "react";
 import SectionTitle from "./SectionTitle";
-import { loadRecaptcha, sendInquiry } from "../../lib/inquiry";
+import { loadRecaptcha, PHOTO_NAMES, preparePhotos, sendInquiry, type PhotoName } from "../../lib/inquiry";
 import { PhoneLink } from "../PhoneLink";
 import { PhoneIcon } from "../Icons";
 import { SHOP_PHONE } from "../../lib/shopInfo";
@@ -26,7 +26,7 @@ const INPUT =
 const INPUT_OK = "border-slate-300 focus:border-blue focus:ring-blue/20";
 const INPUT_ERROR = "border-brand-red focus:border-brand-red focus:ring-brand-red/20";
 
-type FieldName = "name" | "phone" | "email" | "message" | "photos";
+type FieldName = "name" | "phone" | "email" | "message" | PhotoName;
 type Errors = Partial<Record<FieldName, string>>;
 
 // 電話番号を数字だけにする（全角の数字は半角に。ハイフン・空白・かっこは消す）
@@ -57,11 +57,11 @@ function validate(form: FormData): Errors {
 
   if (!message) errors.message = "お問い合わせ内容をご記入ください";
 
-  const photos = [form.get("photo1"), form.get("photo2")].filter(
-    (f): f is File => f instanceof File && f.size > 0,
-  );
-  if (photos.some((f) => !f.type.startsWith("image/")))
-    errors.photos = "写真の画像ファイルを選んでください";
+  for (const photoName of PHOTO_NAMES) {
+    const file = form.get(photoName);
+    if (file instanceof File && file.size > 0 && !file.type.startsWith("image/"))
+      errors[photoName] = "写真の画像ファイルを選んでください";
+  }
 
   return errors;
 }
@@ -78,21 +78,38 @@ export default function Contact() {
 
   async function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    const found = validate(form);
-    setErrors(found);
+    const formElement = e.currentTarget;
+    const form = new FormData(formElement);
 
-    // 問題があれば送らず、いちばん上の問題の欄へカーソルを移す
-    const first = (Object.keys(found) as FieldName[])[0];
-    if (first) {
-      const target = first === "photos" ? "photo1" : first;
-      e.currentTarget.querySelector<HTMLElement>(`[name="${target}"]`)?.focus();
+    // 問題があれば、欄ごとのメッセージを出し、いちばん上の問題の欄へカーソルを移す。問題があったら true
+    function showErrors(found: Errors) {
+      setErrors(found);
+      const first = Object.keys(found)[0];
+      if (!first) return false;
+      formElement.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return true;
+    }
+
+    if (showErrors(validate(form))) return;
+
+    setStatus("sending");
+    const { photos, unreadable } = await preparePhotos(form);
+    if (
+      showErrors(
+        Object.fromEntries(
+          unreadable.map((name) => [
+            name,
+            "この写真は読み込めませんでした。別の写真を選ぶか、写真なしで送信してください。",
+          ]),
+        ),
+      )
+    ) {
+      setStatus("idle");
       return;
     }
 
     form.set("phone", normalizePhone(String(form.get("phone"))));
-    setStatus("sending");
-    setStatus((await sendInquiry(form)) ? "done" : "failed");
+    setStatus((await sendInquiry(form, photos)) ? "done" : "failed");
   }
 
   // 入力し直したら、その欄のエラーを消す
@@ -192,17 +209,18 @@ export default function Contact() {
             />
           </Field>
 
-          <Field label="写真（2枚まで）" error={errors.photos} htmlFor="contact-photo1">
+          <Field label="写真（2枚まで）" htmlFor="contact-photo1">
             <p className="t-note font-normal text-slate-600">
               鍵穴・お手持ちの鍵・ドア全体などの写真を添付いただくと、料金の目安をより正確にお伝えできます
             </p>
-            {(["photo1", "photo2"] as const).map((name, i) => (
+            {PHOTO_NAMES.map((name, i) => (
               <PhotoInput
                 key={name}
                 id={`contact-${name}`}
                 name={name}
                 label={`写真${i + 1}`}
-                onChange={() => clearError("photos")}
+                error={errors[name]}
+                onChange={() => clearError(name)}
               />
             ))}
           </Field>
@@ -221,6 +239,10 @@ export default function Contact() {
               </PhoneLink>
             </div>
           )}
+
+          <p className="t-note text-slate-600">
+            ご入力いただいた情報と写真は、お問い合わせへのご連絡・お見積りのために使用します。
+          </p>
 
           <button
             type="submit"
@@ -245,11 +267,13 @@ function PhotoInput({
   id,
   name,
   label,
+  error,
   onChange,
 }: {
   id: string;
   name: string;
   label: string;
+  error?: string;
   onChange: () => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -287,6 +311,8 @@ function PhotoInput({
         type="file"
         accept="image/*"
         aria-label={label}
+        aria-invalid={!!error}
+        aria-describedby={error ? `${id}-error` : undefined}
         onChange={handleChange}
         className="peer sr-only"
       />
@@ -317,6 +343,7 @@ function PhotoInput({
           </button>
         </div>
       )}
+      <ErrorText id={id} error={error} className="basis-full" />
     </div>
   );
 }
@@ -349,11 +376,17 @@ function Field({
         {hint && <span className="t-note ml-2 font-normal text-slate-500">{hint}</span>}
       </label>
       {children}
-      {error && (
-        <p id={`${htmlFor}-error`} className="t-note font-bold text-brand-red">
-          {error}
-        </p>
-      )}
+      <ErrorText id={htmlFor} error={error} />
     </div>
+  );
+}
+
+// 欄の下に出す赤字のメッセージ。問題がなければ何も出さない
+function ErrorText({ id, error, className = "" }: { id: string; error?: string; className?: string }) {
+  if (!error) return null;
+  return (
+    <p id={`${id}-error`} className={`t-note font-bold text-brand-red ${className}`}>
+      {error}
+    </p>
   );
 }

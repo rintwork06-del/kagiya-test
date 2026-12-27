@@ -21,6 +21,12 @@ const RECAPTCHA_ACTION = "contact";
 const PHOTO_MAX_SIDE = 1600;
 const PHOTO_QUALITY = 0.8;
 
+// 写真の欄の名前（2枚まで）
+export const PHOTO_NAMES = ["photo1", "photo2"] as const;
+export type PhotoName = (typeof PHOTO_NAMES)[number];
+
+type Photo = { type: string; data: string };
+
 type Grecaptcha = {
   enterprise: {
     ready: (cb: () => void) => void;
@@ -58,7 +64,7 @@ export function loadRecaptcha(): Promise<Grecaptcha> {
 }
 
 // 写真を縮めて、JPEGの base64（先頭の "data:image/jpeg;base64," は外す）にする
-async function shrinkPhoto(file: File): Promise<{ type: string; data: string }> {
+async function shrinkPhoto(file: File): Promise<Photo> {
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();
@@ -78,15 +84,28 @@ async function shrinkPhoto(file: File): Promise<{ type: string; data: string }> 
   }
 }
 
-// フォームの中身を送り、送れたら true を返す。電話番号は呼ぶ側で数字だけにしておく
-export async function sendInquiry(form: FormData): Promise<boolean> {
-  try {
-    const photos = await Promise.all(
-      [form.get("photo1"), form.get("photo2")]
-        .filter((f): f is File => f instanceof File && f.size > 0)
-        .map(shrinkPhoto),
-    );
+// 選ばれた写真を、送れる形にする。読み込めなかった写真は、欄の名前を unreadable に入れて返す
+export async function preparePhotos(
+  form: FormData,
+): Promise<{ photos: Photo[]; unreadable: PhotoName[] }> {
+  const photos: Photo[] = [];
+  const unreadable: PhotoName[] = [];
+  for (const name of PHOTO_NAMES) {
+    const file = form.get(name);
+    if (!(file instanceof File) || file.size === 0) continue;
+    try {
+      photos.push(await shrinkPhoto(file));
+    } catch (err) {
+      console.error(err);
+      unreadable.push(name);
+    }
+  }
+  return { photos, unreadable };
+}
 
+// フォームの中身と写真を送り、送れたら true を返す。電話番号は呼ぶ側で数字だけにしておく
+export async function sendInquiry(form: FormData, photos: Photo[]): Promise<boolean> {
+  try {
     const g = await loadRecaptcha();
     const token = await g.enterprise.execute(RECAPTCHA_SITE_KEY, { action: RECAPTCHA_ACTION });
 
