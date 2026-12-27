@@ -37,6 +37,8 @@ npm run lint     # コードの書き方を点検する
 - 手元：`.env.local` に書く（Git の管理外）
 - 公開：GitHub の Secrets に入れ、`deploy.yml` でサイトを作るときに渡す
 
+4つのどれかが空だと、`npm run build` はエラーで止まります（仮の値のまま公開しないため）。`npm run dev` では仮の値が出ます。
+
 使う名前（`.env.local` と Secrets で同じ）：
 
 ```
