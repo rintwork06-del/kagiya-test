@@ -1,4 +1,4 @@
-// 検索エンジン向けの店舗データ（構造化データ）。
+// 検索エンジン向けの、サイト名と店舗のデータ（構造化データ）。
 //
 // 画面には何も出さない。ページの中に、店名・電話・住所・営業時間・対応エリアを、
 // Googleなどの検索エンジンが読み取れる決まった形（JSON-LD）で埋め込む。
@@ -23,7 +23,16 @@ function toHHMM(time: string) {
   return time.padStart(5, "0");
 }
 
-const data = {
+// サイトの名前。Googleの検索結果で、ドメイン（okinan.com）ではなく店名を出してもらうため
+const site = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SHOP_NAME,
+  url: SITE_URL,
+};
+
+// 店の情報
+const shop = {
   "@context": "https://schema.org",
   "@type": "Locksmith",
   name: SHOP_NAME,
@@ -53,7 +62,7 @@ export default function StructuredData() {
     <script
       type="application/ld+json"
       // 「<」をそのまま入れると、文の中身によってはHTMLとして読まれてしまうので、文字の番号に置き換える（Next.js の案内）
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([site, shop]).replace(/</g, "\\u003c") }}
     />
   );
 }
